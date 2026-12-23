@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>板凳社区自动售货机维修手册</title>
+<meta name="description" content="板凳社区自动售货机维修手册：按系统分区的部件索引、故障原因与排除步骤速查站">
+<style>
+/* SECTION: tokens */
+:root{
+  --bg:#0b0d12;--panel:#161923;--panel2:#1d2230;--line:#2a303f;--line2:#39415a;
+  --text:#e9edf5;--muted:#96a1b8;--dim:#6c7791;
+  --accent:#ff8a3d;--accent2:#ff6a2b;--soft:rgba(255,138,61,.13);
+  --r:16px;--shadow:0 18px 40px rgba(0,0,0,.45);--maxw:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  background:
+    radial-gradient(1300px 600px at 50% -280px,rgba(255,138,61,.20),transparent 62%),
+    radial-gradient(980px 520px at 92% 2%,rgba(91,157,255,.12),transparent 58%),
+    var(--bg);
+  color:var(--text);line-height:1.72;-webkit-text-size-adjust:100%;
+}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+button{font-family:inherit}
+mark{background:var(--accent);color:#1a1207;padding:0 3px;border-radius:4px;font-weight:800}
+
+/* SECTION: header */
+.site-head{position:sticky;top:0;z-index:200;background:rgba(11,13,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;padding:12px 0;min-height:68px}
+.logo{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;font-weight:800;min-width:0}
+.logo .mark{width:42px;height:42px;flex:none;border-radius:11px;background:linear-gradient(135deg,var(--accent),#e2570f);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;color:#1a1207}
+.logo-img{display:none;height:52px;width:52px;object-fit:cover;clip-path:inset(9.4% round 29%);-webkit-clip-path:inset(9.4% round 29%)}
+.logo-img.ok{display:block}
+.logo-t{font-weight:800;font-size:clamp(1.25rem,2.9vw,1.7rem);line-height:1.25;letter-spacing:.5px;min-width:0}
+/* 顶部导航链接已移除，仅保留 logo 与打印按钮 */
+.cdot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.lang-btn{margin-left:auto;display:inline-flex;align-items:center;gap:2px;padding:5px;border:1px solid var(--line2);border-radius:999px;background:var(--panel2);color:var(--muted);font-size:.82rem;cursor:pointer;transition:.18s}
+.lang-btn span{padding:4px 11px;border-radius:999px;line-height:1}
+.lang-btn span.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1207;font-weight:800}
+.lang-btn:hover{border-color:var(--accent)}
+@media(max-width:760px){.head-in{justify-content:space-between}.lang-btn{margin-left:0}}
+
+/* SECTION: hero */
+.hero{text-align:center;padding:44px 0 8px}
+.hero h1{margin-top:0;font-size:clamp(1.9rem,4.6vw,3.1rem);font-weight:800;line-height:1.28;background:linear-gradient(100deg,#fff,#ffe2c8 45%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.search{margin:28px auto 0;max-width:740px;display:flex;gap:10px}
+.search .box{flex:1;min-width:0;position:relative;display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;transition:.2s}
+.search .box:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,138,61,.14)}
+.search input{width:100%;min-width:0;padding:15px 48px 15px 20px;border:none;border-radius:999px;background:transparent;color:var(--text);font-size:16px;outline:none}
+.search input::placeholder{color:var(--dim)}
+.clear{position:absolute;right:14px;width:26px;height:26px;border-radius:50%;border:none;cursor:pointer;background:var(--line);color:var(--muted);font-size:.82rem;display:none;align-items:center;justify-content:center}
+.clear:hover{background:var(--line2);color:var(--text)}
+.search .go{padding:0 28px;min-height:48px;border:none;border-radius:999px;font-size:1rem;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1207;transition:.2s;flex:none}
+.search .go:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,106,43,.38)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:13px;max-width:820px;margin:34px auto 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 12px;text-align:center;position:relative;overflow:hidden;transition:.2s}
+.stat::after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--accent);opacity:.75}
+.stat:hover{transform:translateY(-3px);border-color:rgba(255,138,61,.38)}
+.stat b{display:block;font-size:1.75rem;font-weight:800;color:var(--accent);line-height:1.3}
+.stat span{color:var(--muted);font-size:.83rem}
+.dist{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:18px auto 0;color:var(--muted);font-size:.84rem}
+.dist em{font-style:normal;color:var(--text);font-weight:800}
+.dist .sep{color:var(--line2)}
+
+/* SECTION: directory */
+.dir{margin:44px auto 0;padding:22px 22px 8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.dir-head{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.dir-ico{position:relative;width:14px;height:14px;flex:none;background:linear-gradient(#6b768c,#6b768c) 0 0/100% 2px no-repeat,linear-gradient(#6b768c,#6b768c) 0 100%/100% 2px no-repeat,linear-gradient(#6b768c,#6b768c) 0 0/2px 100% no-repeat,linear-gradient(#6b768c,#6b768c) 100% 0/2px 100% no-repeat;opacity:.7}
+.dir-ico::before,.dir-ico::after{content:"";position:absolute;left:5px;width:4px;height:4px;border-radius:1px;background:#6b768c}
+.dir-ico::before{top:0}.dir-ico::after{bottom:0}
+.caret{font-size:.6rem;color:var(--dim);opacity:.35;margin-left:-4px;transition:.18s}
+.chip:hover .caret{opacity:.95;color:var(--chipc,var(--accent))}
+@media(hover:none){.caret{display:none}}
+.dir-head h2{font-size:1.12rem;font-weight:800}
+.ghost{padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:.82rem;cursor:pointer;transition:.18s;min-height:32px}
+.ghost:hover{color:var(--accent);border-color:var(--accent)}
+.approx{display:inline-block;margin-left:10px;padding:3px 11px;border-radius:999px;background:rgba(91,157,255,.14);border:1px solid rgba(91,157,255,.4);color:#9cc0ff;font-size:.8rem;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:16px}
+.chip{padding:8px 17px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:.9rem;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;gap:8px;min-height:38px}
+.chip:hover{color:var(--text);border-color:var(--chipc,var(--accent));background:var(--chipbgh,rgba(255,255,255,.05))}
+.chip i{font-style:normal;font-size:.75rem;color:var(--dim)}
+.chip.on{color:#fff;font-weight:700}
+.chip.on i{color:var(--chipc,var(--accent));font-weight:800}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:4px 12px;margin:18px auto 0;padding:16px 0 14px;border-top:1px dashed var(--line)}
+.toc a{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:.86rem;padding:8px 10px;border-radius:9px;transition:.16s;min-width:0}
+.toc a:hover{color:var(--accent);background:var(--soft)}
+.toc a span.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.safety{max-width:820px;margin:26px auto 0;padding:12px 16px;border:1px solid rgba(255,138,61,.28);background:var(--soft);border-radius:12px;color:#f0c9a8;font-size:.85rem;text-align:center}
+
+/* SECTION: results */
+.count{text-align:center;color:var(--accent);font-weight:800;margin:34px 0 2px;min-height:26px;font-size:1rem}
+.count,.empty{scroll-margin-top:94px}
+.group{margin:36px 0}
+.group-head{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.group-head h3{font-size:1.26rem;display:flex;align-items:center;gap:10px;font-weight:800}
+.group-head .cdot{width:12px;height:12px;box-shadow:0 0 10px currentColor}
+.group-head .cnt{color:var(--muted);font-size:.83rem;background:var(--panel);border:1px solid var(--line);padding:3px 12px;border-radius:999px}
+.group::after{content:"";display:block;width:150px;height:2px;margin:16px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:18px}
+.grid.single{grid-template-columns:minmax(0,360px);justify-content:center}
+
+/* SECTION: card */
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.22s}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--sysc,#ff8a3d);opacity:.92}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,138,61,.45);box-shadow:var(--shadow)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(255,138,61,0)}25%{box-shadow:0 0 0 7px rgba(255,138,61,.36)}60%{box-shadow:0 0 0 3px rgba(255,138,61,.14)}}
+.card-top{padding:0 12px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
+.card:hover h4,.card:focus-visible h4{color:var(--accent)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.badge-num{position:absolute;top:12px;left:14px;background:rgba(11,13,18,.7);border:1px solid var(--line2);color:var(--text);font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:7px;font-variant-numeric:tabular-nums}
+.glyph{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:800;color:var(--sysc,#ff8a3d);border:1px solid var(--line2);background:linear-gradient(150deg,#212734,#151822);margin-top:4px}
+/* SECTION: part image */
+.thumb{position:relative;width:100%;max-width:230px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(150deg,#212734,#151822)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:.35s}
+.thumb img.ok{opacity:1}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:10px;color:var(--dim)}
+.ph b{font-size:1.6rem;font-weight:800;color:var(--sysc,#ff8a3d);line-height:1.2}
+.ph .pname{color:var(--muted);font-size:.85rem;font-weight:700}
+.ph .fn{font-size:.69rem;color:#5f6a82;font-variant-numeric:tabular-nums}
+.card-top h4{font-size:1.08rem;font-weight:800;transition:.18s}
+.card .thumb{max-width:none;width:calc(100% + 24px);margin:0 -12px 4px;border-radius:0;border:none;border-bottom:1px solid var(--line);aspect-ratio:16/10}
+.card-top .def{color:var(--muted);font-size:.83rem;line-height:1.6}
+/* SECTION: list and detail views */
+.hide{display:none!important}
+.card{text-decoration:none;color:inherit;cursor:pointer}
+/* SECTION: detail page */
+.page{padding:0 0 46px}
+.p-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 0 2px}
+.p-back{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;min-height:42px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font-size:.88rem;text-decoration:none;transition:.18s}
+.p-back:hover{border-color:var(--accent);color:var(--accent)}
+.p-hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;align-items:center;margin-top:16px;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.p-hero .thumb{width:100%;max-width:300px;margin:0 auto;aspect-ratio:4/3;max-height:230px;border-radius:14px;border:1px solid var(--line2)}
+.p-side{min-width:0}
+.p-name{font-size:clamp(1.9rem,4.4vw,2.5rem);font-weight:800;line-height:1.25;margin:2px 0 10px}
+.p-def{color:#b9c2d4;font-size:1.06rem;line-height:1.85;margin-top:12px}
+.p-body{margin-top:28px;max-width:1000px;margin-left:auto;margin-right:auto}
+.p-body .flist{padding:0;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.st-txt{display:inline}
+.v-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid rgba(255,138,61,.35);background:var(--soft);color:var(--accent);border-radius:999px;font-size:.85rem;font-weight:800;cursor:pointer;transition:.18s}
+.v-btn.sm{padding:5px 12px;font-size:.78rem;margin-left:8px;vertical-align:middle}
+.v-btn:hover{border-color:var(--accent)}
+.v-modal{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:22px}
+.v-modal[hidden]{display:none}
+.v-mask{position:absolute;inset:0;background:rgba(5,7,11,.78);backdrop-filter:blur(4px)}
+.v-dialog{position:relative;width:100%;max-width:860px;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.v-dialog video{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block}
+.v-close{position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font-size:1.25rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.v-close:hover{color:var(--accent);border-color:var(--accent)}
+.d-sec{display:flex;align-items:center;gap:12px;justify-content:center;margin:0 0 18px;color:#fff;font-weight:800;font-size:1.32rem;letter-spacing:1px}
+.d-sec::before,.d-sec::after{content:"";height:1px;width:46px;background:linear-gradient(90deg,transparent,var(--line2))}
+.d-sec::after{background:linear-gradient(90deg,var(--line2),transparent)}
+.p-nav{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap}
+.p-nav a{padding:9px 18px;min-height:42px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);color:var(--muted);font-size:.87rem;text-decoration:none;transition:.18s;display:inline-flex;align-items:center}
+.p-nav a:hover{color:var(--accent);border-color:var(--accent)}
+@media(max-width:860px){.p-hero{grid-template-columns:1fr;gap:16px;padding:16px}}
+
+/* SECTION: fault list */
+.flist{padding:2px 14px 16px;display:none;flex-direction:column;gap:11px}
+.flist.open{display:flex}
+.f-item{border:1px solid var(--line);border-radius:16px;background:var(--panel2);padding:20px 22px 22px}
+.f-item .fc{font-weight:800;font-size:1.26rem;line-height:1.45;color:#fff}
+.fx-no{display:inline-block;margin-right:10px;padding:3px 11px;border-radius:8px;background:var(--soft);border:1px solid rgba(255,138,61,.32);color:var(--accent);font-size:.78rem;font-weight:800;vertical-align:3px;letter-spacing:.5px}
+.f-lab{display:inline-block;font-size:.78rem;font-weight:800;color:var(--accent);opacity:.85;letter-spacing:1.4px;margin:14px 0 5px}
+.f-r{color:#c3cbd9;font-size:1rem;line-height:1.8}
+.f-r .rc{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 12px;margin:3px 6px 3px 0;font-size:.95rem}
+.f-x{font-size:1.12rem;color:#f2f5fa;line-height:1.85;background:rgba(255,138,61,.07);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:8px}
+.f-x p{margin:0}
+.f-x ol{list-style:none;counter-reset:st;margin:2px 0 0;padding:0}
+.f-x li{counter-increment:st;position:relative;padding-left:34px;margin:9px 0}
+.f-x li::before{content:counter(st);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid rgba(255,138,61,.35);color:var(--accent);font-size:.78rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.p-body .f-item:hover{border-color:rgba(255,138,61,.3)}
+.miss{color:#ffca7a;font-size:.8rem}
+.f-note{font-size:.8rem;color:var(--dim)}
+.showrest{align-self:flex-start;padding:6px 13px;border-radius:999px;border:1px dashed var(--line2);background:transparent;color:var(--dim);font-size:.79rem;cursor:pointer;min-height:32px}
+.showrest:hover{color:var(--accent);border-color:var(--accent)}
+.f-item.hidden{display:none}
+
+/* SECTION: empty / footer / misc */
+.empty{text-align:center;color:var(--muted);padding:56px 0}
+.empty h3{color:#fff;font-size:1.15rem;margin-bottom:9px}
+.empty .kw{color:var(--accent);font-weight:800}
+footer{text-align:center;color:var(--dim);font-size:.83rem;padding:26px 0 40px;border-top:1px solid var(--line);margin-top:52px}
+#totop{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:14px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);cursor:pointer;font-size:1.05rem;opacity:0;pointer-events:none;transition:.25s;z-index:150}
+#totop.show{opacity:1;pointer-events:auto}
+#totop:hover{border-color:var(--accent);color:var(--accent)}
+
+/* SECTION: hover directory */
+.dir .toc{max-height:0;opacity:0;overflow:hidden;padding-top:0;border-top:none;margin-top:0;pointer-events:none;transition:max-height .3s ease,opacity .22s ease,padding .3s ease}
+.dir.open .toc{max-height:min(60vh,540px);opacity:1;overflow-y:auto;padding:18px 0 16px;border-top:1px dashed var(--line);margin-top:0;pointer-events:auto}
+.toc a.on{color:var(--accent);background:var(--soft)}
+
+/* SECTION: responsive */
+@media(max-width:760px){
+  .wrap{padding:0 15px}
+  .hero{padding:40px 0 6px}
+  .search{flex-direction:column}
+  .search .go{min-height:46px;padding:13px}
+  .head-in{justify-content:center}
+  .dir{padding:18px 13px 6px}
+  .toc{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+}
+@media(max-width:430px){.toc{grid-template-columns:1fr}}
+
+/* SECTION: print fallback（浏览器自带打印的可读兜底，非功能按钮） */
+@media print{
+  body{background:#fff;color:#111}
+  .search,.stats,.dist,.safety,#totop{display:none!important}
+  .site-head,.dir,.hero{background:none!important;box-shadow:none!important}
+  .hero h1{color:#111;background:none;-webkit-text-fill-color:#111}
+  .count,.dir,.group-head,.card-top h4,.toc a,.f-lab,.f-r,.f-x,.fc,.fx-no,.miss,.d-sec,.p-name,.p-def,.d-nav a{color:#111!important}
+  .f-x{background:none!important;border-left:2px solid #999!important;padding:0 0 0 12px!important}
+  .f-x li::before{background:none!important;border-color:#999!important;color:#111!important}
+  .stat,.chip,.card,.f-item,.dir,.p-hero{border-color:#bbb!important;background:#fff!important;color:#111!important}
+  .thumb img{opacity:1!important}
+  .card,.f-item,.ps-item{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- SECTION: header -->
+<header class="site-head">
+  <div class="wrap head-in">
+    <span class="logo"><img class="logo-img" id="logoImg" data-image="https://agent.qianwen.com/uploads/d13870f8ed4e77d695392af91bbc95a1.jpg" alt="Logo"><span class="mark" id="logoMark">SH</span><span class="logo-t" id="logoTitle">板凳社区自动售货机维修手册</span></span>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="切换语言"><span id="langZh" class="on">中</span><span id="langEn">EN</span></button>
+  </div>
+</header>
+
+<main class="wrap" id="listView">
+  <!-- SECTION: hero -->
+  <section class="hero">
+    <h1 data-i18n="heroTitle">部件索引与故障排查</h1>
+    <div class="search">
+      <div class="box">
+        <input id="q" type="text" autocomplete="off" inputmode="search" data-i18n-ph="placeholder" aria-label="搜索故障现象">
+        <button class="clear" id="clearBtn" type="button" data-i18n-title="clear" title="清空">&#10005;</button>
+      </div>
+      <button class="go" id="searchBtn" type="button" data-i18n="search">搜索</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="dist" id="dist"></div>
+  </section>
+
+  <!-- SECTION: directory -->
+  <section class="dir">
+    <div class="dir-head">
+      <span class="dir-ico" aria-hidden="true"></span>
+      <h2 data-i18n="dirTitle">部件总目录</h2>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="toc" id="toc"></div>
+  </section>
+
+  <p class="safety" data-i18n="safety">安全提示：手册中涉及电路板、市电与制冷系统的排除步骤均要求先断电再操作，作业前请先切断整机电源。</p>
+
+  <div class="count" id="count"></div>
+  <div id="app"></div>
+  <div class="empty" id="empty" hidden>
+    <h3 data-i18n="emptyTitle">未找到匹配部件</h3>
+    <p data-i18n="emptyHint">换个关键词试试，或点上方热门标签</p>
+    <p><span data-i18n="filterLabel">当前条件：</span><span class="kw" id="emptyKw"></span></p>
+    <p id="emptyAct"></p>
+  </div>
+</main>
+
+<!-- SECTION: detail page -->
+<main class="wrap page hide" id="detailView">
+  <div class="p-bar">
+    <a class="p-back" href="#" id="pBack" data-i18n="backList">&#8592; 返回部件列表</a>
+    <div class="p-nav" id="pNav"></div>
+  </div>
+  <section class="p-hero" id="pHero"></section>
+  <section class="p-body" id="pBody"></section>
+
+
+<footer id="footer"></footer>
+<button id="totop" type="button" title="回到顶部">&#8593;</button>
+
+<script>
+/* SECTION: i18n */
+const I18N={
+zh:{
+  heroTitle:"部件索引与故障排查",placeholder:"输入故障现象：不制冷 / 不出货 / 黑屏 / 无法联网 / 接触不良",search:"搜索",
+  dirTitle:"部件总目录",safety:"安全提示：手册中涉及电路板、市电与制冷系统的排除步骤均要求先断电再操作，作业前请先切断整机电源。",
+  emptyTitle:"未找到匹配部件",emptyHint:"换个关键词试试，或点上方热门标签",backList:"← 返回部件列表",filterLabel:"当前条件：",
+  clear:"清空",toTop:"回到顶部",statParts:"部件总数",statSys:"系统分区",statFault:"故障条目",distLabel:"分区分布：",
+  allParts:"全部部件",sysSuffix:"部分",groupCount:"{n} 个部件 · {f} 条故障",onlyPart:"只看「{n}」",onlyPartCount:"1 个部件 / {n} 条故障",
+  searchFound:"按「{kw}」共找到 {n} 个相关部件",approx:"近似匹配：{kw} → {target}（{by}）",emptyActionClear:"清空搜索词",
+  emptyActionAll:"看全部部件",backAll:"看「{sys}」全部部件",defLabel:"配件定义：",trouble:"故障排查",cause:"故障原因",
+  solution:"故障排除",prev:"上一件 ·",next:"下一件 ·",missCause:"手册未列该条的故障原因",
+  missSolution:"手册未列出该条的排除步骤，建议按同部件相邻条目的方法处理并实测确认",noImg:"待补实拍图",videoBtn:"▶ 维修视频",videoClose:"收起视频",
+  footer:"内容来源：《板凳社区自动售货机维修手册》原文 · 共 {n} 个部件 / {m} 条故障条目{missNote}",
+  missNote:"（其中 {n} 处排除步骤手册未列出，已在对应条目标注）"
+},
+en:{
+  heroTitle:"Parts Index & Troubleshooting",placeholder:"Enter a symptom: no cooling / no delivery / black screen / offline / poor contact",search:"Search",
+  dirTitle:"Parts Directory",safety:"Safety note: any repair involving circuit boards, mains power and the refrigeration system must be done with the power disconnected. Cut the main power before working.",
+  emptyTitle:"No matching parts found",emptyHint:"Try another keyword, or click the popular tags above",backList:"← Back to Parts List",filterLabel:"Current filters:",
+  clear:"Clear",toTop:"Back to top",statParts:"Total Parts",statSys:"Systems",statFault:"Faults",distLabel:"Distribution:",
+  allParts:"All Parts",sysSuffix:"System",groupCount:"{n} parts · {f} faults",onlyPart:"Viewing “{n}”",onlyPartCount:"1 part / {n} faults",
+  searchFound:"{n} related parts found for “{kw}”",approx:"Close match: {kw} → {target} ({by})",emptyActionClear:"Clear search",
+  emptyActionAll:"View all parts",backAll:"All parts in “{sys}”",defLabel:"Definition: ",trouble:"Troubleshooting",cause:"Cause",
+  solution:"Solution",prev:"Prev ·",next:"Next ·",missCause:"No cause listed in the manual for this item",
+  missSolution:"No solution listed in the manual; handle it using the adjacent items for the same part and verify on site",noImg:"Photo to be added",videoBtn:"▶ Repair Video",videoClose:"Close Video",
+  footer:"Source: original 《Bancheng Community Vending Machine Repair Manual》 · {n} parts / {m} faults{missNote}",
+  missNote:" ({n} solutions not listed in the manual and marked on the corresponding items)"
+}};
+const SYS_EN={"出货":"Merchandising","制冷":"Cooling","电箱":"Electrical Box","显示器":"Display"};
+let lang=localStorage.getItem("vm_lang")||"zh";
+function T(k){return (I18N[lang]&&I18N[lang][k])||I18N.zh[k]||k;}
+function fmt(str,o){return str.replace(/\{(\w+)\}/g,function(_,k){return o[k]!==undefined?o[k]:"";});}
+function pN(p){return lang==="en"&&p.en?p.en.n:p.n;}
+function pD(p){return lang==="en"&&p.en?p.en.d:p.d;}
+function fC(f){return lang==="en"&&f.en?f.en.c:f.c;}
+function fR(f){return lang==="en"&&f.en?f.en.r:f.r;}
+function fX(f){return lang==="en"&&f.en?f.en.x:f.x;}
+function sysLabel(s){return lang==="en"?SYS_EN[s]:s;}
+function byLabel(b){if(lang==="zh")return b;return {"拼音/简拼":"pinyin/abbr","近似字":"fuzzy","拼音":"pinyin"}[b]||b;}
+
+/* SECTION: data */
+const SYS=["出货","制冷","电箱","显示器"];
+const CL={"出货":"#ff8a3d","制冷":"#5b9dff","电箱":"#3ddc97","显示器":"#b07bff"};
+const PY={
+  "出货":{"fy":"chuhuo","fl":["ch","hh"]},
+  "制冷":{"fy":"zhileng","fl":["zl","zhil"]},
+  "电箱":{"fy":"dianxiang","fl":["dx","dianx"]},
+  "显示器":{"fy":"xianshiqi","fl":["xsq","xians"]}
+};
+const PIN={
+  tuopan:{fy:"tuopan",fl:["tp","tuop"]},
+  "huodao-dianji":{fy:"huodao di ji",fl:["hddj","huod"],alias:["电机","马达"]},
+  "tuopan-xian":{fy:"tuop an",fl:["tpx"],alias:["线排线"]},
+  tanhuang:{fy:"tanhuang",fl:["th"],alias:["弹簧"]},
+  "wenkong-qi":{fy:"wen kong qi",fl:["wkq","wk"],alias:["温控气","温空器","温控"]},
+  "zhengfa-xiang":{fy:"zhengfa xiang",fl:["zf x"],alias:["蒸发箱","蒸发器"]},
+  "sanre-fengshan":{fy:"sanre fengshan",fl:["srfs","sf"]},
+  "lengning-qi":{fy:"lengning qi",fl:["lnq","ln"]},
+  "yasuo-ji":{fy:"yasuo ji",fl:["ysj","ys"],alias:["压缩 机"]},
+  "dianyuan-he":{fy:"dian yuan he",fl:["dyh","dy"],alias:["电源 盒","电源和"]},
+  "4g-tongxun-ban":{fy:"4g tongxun ban",fl:["4gtb","4g","txb"],alias:["4g 板","通迅板"]},
+  "xia-kong-ban":{fy:"xia kong ban",fl:["xkb","xk"],alias:["下空板","下孔板"]},
+  peixian:{fy:"peixian",fl:["px"],alias:["配 线","配线"]},
+  "anzhuo-ban":{fy:"anzhuo ban",fl:["azb","az"],alias:["安卓 板","按桌板"]},
+  "chumo-zhuanjie-ban":{fy:"chumo zhuanjie ban",fl:["cmzjb","zjb"],alias:["转接板","触摸转接"]},
+  "hengliu-ban":{fy:"hengliu ban",fl:["hlb","hl"],alias:["恒流 板","恒留板"]},
+  "chumo-ping":{fy:"chumo ping",fl:["cmp","cm"],alias:["触摸 屏","触控屏"]},
+  "yejing-ping":{fy:"yejing ping",fl:["yjp","yj"],alias:["液晶 屏","液精屏"]},
+  tianxian:{fy:"tianxian",fl:["tx"],alias:["天 线","天线"]},
+};
+function lev(a,b){const n=a.length,m=b.length,dp=Array(n+1);for(let i=0;i<=n;i++){dp[i]=[i];for(let j=1;j<=m;j++)dp[i][j]=i===0?j:0;}for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]:1+Math.min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1]);return dp[n][m];}
+function approxPart(kw){
+  const kwStr=String(kw||"").trim().toLowerCase();
+  if(!kwStr)return null;
+  const symList=(SY[kwStr]||[]).concat([kwStr]);
+  const exact=P.filter(function(p){
+    return symList.some(function(t){return String(p.n).toLowerCase().indexOf(t)>=0||String(p.s).toLowerCase().indexOf(t)>=0;});
+  });
+  if(exact.length)return {exactList:exact};
+  let best=null,bd=3;
+  P.forEach(function(p){
+    const info=PIN[p.id]||{},cands=[p.n];
+    (info.alias||[]).forEach(function(a){cands.push(a);});
+    let d=lev(kwStr,p.n.toLowerCase());
+    (info.alias||[]).forEach(function(a){d=Math.min(d,lev(kwStr,a.toLowerCase()));});
+    if(info.fy)d=Math.min(d,lev(kwStr.replace(/\s/g,""),info.fy.replace(/\s/g,"")));
+    (info.fl||[]).forEach(function(fl){if(kwStr===fl)d=0;});
+    if(d<bd){bd=d;best={p:p,d:d,by:d===0?"拼音/简拼":"近似字"};}
+  });
+  SYS.forEach(function(s){
+    const info=PY[s];let d=lev(kwStr,s);
+    if(info.fy)d=Math.min(d,lev(kwStr.replace(/\s/g,""),info.fy));
+    if(info.fl)info.fl.forEach(function(fl){if(kwStr===fl)d=0;});
+    if(d<bd){bd=d;best={p:null,sys:s,d:d,by:d===0?"拼音":"近似字"};}
+  });
+  if(!best||bd>2)return null;
+  return best;
+}
+function matchPartApprox(kw,p){
+  const info=PIN[p.id]||{};
+  const kwStr=String(kw||"").trim().toLowerCase();
+  if(!kwStr)return false;
+  if(lev(kwStr,p.n.toLowerCase())<=1)return true;
+  return (info.alias||[]).some(function(a){return lev(kwStr,a.toLowerCase())<=1;});
+}
+const SY={
+  "不制冷":["不制冷","不凉","制冷差","温度降不下来","漏雪种","缺氟","漏氟","结冰","制冷","压缩机","冷凝"],
+  "不出货":["不出货","卡货","掉不下来","不掉落","电机不转","推不进去","下塌","动作错乱"],
+  "不通电":["不通电","不开机","没电","死机","不亮","无输出"],
+  "黑屏":["黑屏","无显示","不显示","花屏","亮线","条纹","无画面","暗斑","漏光"],
+  "联网":["联网","无法联网","离线","掉线","信号弱","通信中断"],
+  "触摸":["触摸","失灵","乱跳","偏移","时灵时不灵"],
+  "断线":["断线","折断","接触不良","松动","退针","短路"]
+};
+const P=[
+ {id:"tuopan",img:"https://agent.qianwen.com/uploads/40f2c439953ebf0f02f7c8f026464d32.jpg",num:"01",s:"出货",ref:"手册 1.1",n:"托盘",g:"盘",d:"自动售货机内用于放置售卖商品的部分",f:[
+   {c:"托盘下塌",r:"托盘轮掉落",x:"检查托盘后右侧和后左侧的托盘轮子是否掉落，然后重新安装托盘轮"},
+   {c:"托盘推不进去",r:"右侧托盘线卡到托盘或后侧托盘线顶到货道电机",x:"将托盘拉出来，重新捋顺托盘线"}],
+ en:{n:"Tray",d:"The section inside the vending machine that holds the products for sale.",f:[
+   {c:"Tray sagging",r:"Tray roller fell off",x:"Check whether the tray rollers on the rear-right and rear-left sides have fallen off, then reinstall the rollers."},
+   {c:"Tray cannot be pushed in",r:"The right tray wire catches on the tray, or the rear tray wire presses against the motor",x:"Pull the tray out and reroute the tray wire neatly."}]}},
+ {id:"huodao-dianji",img:"https://agent.qianwen.com/uploads/ec6487c2b956f2661da4d9a5892f7ffe.jpg",num:"02",s:"出货",ref:"手册 1.2",n:"货道电机",g:"电",d:"驱动弹簧螺旋旋转、从而将商品推出掉落的执行部件",f:[
+   {c:"电机不转或转动异常",vs:["videos/huodao-dianji.mp4","videos/tuopan-xian.mp4"],r:"电机损坏；托盘线断线",x:"更换电机。检查整根托盘线，找到断线位置并重新对接，或更换托盘线"}],
+ en:{n:"Spiral Motor",d:"The actuator that drives the spring spiral to rotate and push the product out.",f:[
+   {c:"Motor does not run or runs abnormally",r:"Motor damaged; tray wire broken",x:"Replace the motor. Inspect the whole tray wire, locate the break and reconnect it, or replace the tray wire."}]}},
+ {id:"tuopan-xian",img:"https://agent.qianwen.com/uploads/854b75dc2156f5470afc1a33d0f75898.jpg",num:"03",s:"出货",ref:"手册 1.3",n:"托盘线",g:"线",d:"接主控板与各货道电机之间的电气线路/线束",f:[
+   {c:"托盘线断线",r:"托盘推拉扯到托盘线",x:"找到托盘线断线位置重新对接，或更换托盘线"},
+   {c:"托盘线接触不良（非断线）",r:"托盘线插头氧化、松动或端子退针",x:"断电后重新插拔托盘线两端插头，检查端子是否退针"}],
+ en:{n:"Tray Wire Harness",d:"The electrical wiring/harness between the main board and each spiral motor.",f:[
+   {c:"Tray wire broken",r:"Pulling the tray during push/pull tugged the wire",x:"Locate the break and reconnect it, or replace the tray wire."},
+   {c:"Poor contact (not a break)",r:"Plug oxidized, loose, or terminal pushed back",x:"Power off, reseat both plug ends, and check for pushed-back terminals."}]}},
+ {id:"tanhuang",img:"https://agent.qianwen.com/uploads/e149fca7e11f54509f4ae70719fb9836.jpg",num:"04",s:"出货",ref:"手册 1.4",n:"弹簧",g:"簧",d:"货道的商品承载件和推送件",f:[
+   {c:"弹簧脱落",r:"弹簧固定端松动、固定卡扣断裂",x:"重新安装弹簧，同时检查弹簧固定卡扣是否完好"}],
+ en:{n:"Spiral Spring",d:"The carrier and pusher for the products on the channel.",f:[
+   {c:"Spring detached",r:"Spring fixing end loose; fixing clip broken",x:"Reinstall the spring and check that the fixing clip is intact."}]}},
+ {id:"wenkong-qi",img:"https://agent.qianwen.com/uploads/e049c699bd036e4dff47bfb6183be914.jpg",num:"05",s:"制冷",ref:"手册 2.1",n:"温控器",g:"温",d:"监测并调节柜内温度的温控装置",f:[
+   {c:"温控器不亮",r:"温控器供电异常或温控器损坏",x:"测温控器供电电压，确认供电正常后更换温控器"},
+   {c:"温控器报错",r:"传感器探头开路或短路；探头接插件松动",x:"检查温控线是否有破损；重新插紧探头接插件，更换温控线后仍报错则更换温控器"}],
+ en:{n:"Thermostat",d:"The temperature control device that monitors and regulates the cabinet temperature.",f:[
+   {c:"Thermostat not lit",r:"Abnormal thermostat power supply or thermostat damaged",x:"Measure the thermostat supply voltage; replace the thermostat once supply is confirmed normal."},
+   {c:"Thermostat error alarm",r:"Sensor probe open or shorted; probe connector loose",x:"Check the thermostat wire for damage; reseat the probe connector. If the alarm persists after replacing the wire, replace the thermostat."}]}},
+ {id:"zhengfa-xiang",img:"https://agent.qianwen.com/uploads/2408c0e44ab3a5327d636ff05fa5b013.jpg",num:"06",s:"制冷",ref:"手册 2.2",n:"蒸发箱",g:"蒸",d:"制冷循环中的吸热换热器",f:[
+   {c:"蒸发器外部结冰",r:"蒸发风扇不转动",x:"打开蒸发器上方的钣金罩子，确认风机是否转动后，换新的风扇"}],
+ en:{n:"Evaporator",d:"The heat-absorbing heat exchanger in the refrigeration cycle.",f:[
+   {c:"Frost on outside of evaporator",r:"Evaporator fan not turning",x:"Open the sheet-metal cover above the evaporator, confirm whether the fan rotates, and replace the fan if it does not."}]}},
+ {id:"sanre-fengshan",img:"https://agent.qianwen.com/uploads/07ee708d1f233f97cbf1679944a53cfe.jpg",num:"07",s:"制冷",ref:"手册 2.3",n:"散热风扇",g:"风",d:"用于强制空气流动、对发热部件或换热部件进行冷却/通风的电动风扇",f:[
+   {c:"散热风扇不转",r:"散热电机损坏、轴承卡滞",x:"把压缩机组抽出来检查风扇，确认风扇损坏后更换。"},
+   {c:"散热风扇有噪声",r:"轴承磨损、外壳变形",x:"把压缩机组抽出来检查风扇，确认风扇损坏后更换。"}],
+ en:{n:"Cooling Fan",d:"The electric fan that forces airflow to cool/vent heat-generating or heat-exchanging parts.",f:[
+   {c:"Cooling fan not running",r:"Cooling motor damaged; bearing seized",x:"Pull out the compressor unit to inspect the fan; replace it if damaged."},
+   {c:"Cooling fan noisy",r:"Bearing worn; housing deformed",x:"Pull out the compressor unit to inspect the fan; replace it if damaged."}]}},
+ {id:"lengning-qi",img:"https://agent.qianwen.com/uploads/cea875dd13e93ae34825bf4826a0fdf5.jpg",num:"08",s:"制冷",ref:"手册 2.4",n:"冷凝器",g:"凝",d:"将压缩机排出的高温高压制冷剂气体冷却、冷凝为液体的放热换热部件",f:[
+   {c:"冷凝器制冷剂泄漏",r:"腐蚀穿孔或硬物碰压变形",x:"补漏或者更换冷凝器"}],
+ en:{n:"Condenser",d:"The heat-releasing heat exchanger that cools and condenses the high-temperature, high-pressure refrigerant gas discharged by the compressor into liquid.",f:[
+   {c:"Refrigerant leak from condenser",r:"Corrosion perforation or dented/deformed by hard object",x:"Seal the leak or replace the condenser."}]}},
+ {id:"yasuo-ji",img:"https://agent.qianwen.com/uploads/fb70cb2d71a9403f2cd0cbffb8b10fe7.jpg",num:"09",s:"制冷",ref:"手册 2.5",n:"压缩机",g:"压",d:"制冷系统中吸入蒸发器回来的低压制冷剂气体、将其压缩为高温高压气体并排往冷凝器的核心动力部件",f:[
+   {c:"压缩机不启动",r:"散热空间不足致过热保护；启动电容损坏",x:"先恢复散热后，测启动电容，确认压缩机损坏后再更换压缩机"}],
+ en:{n:"Compressor",d:"The core power unit that draws in low-pressure refrigerant gas from the evaporator, compresses it into high-temperature, high-pressure gas, and discharges it to the condenser.",f:[
+   {c:"Compressor will not start",r:"Overheat protection due to insufficient cooling space; start capacitor damaged",x:"Restore ventilation first, test the start capacitor, and replace the compressor only after confirming it is faulty."}]}},
+ {id:"dianyuan-he",img:"https://agent.qianwen.com/uploads/5cadc24f83d2a17ebac7495784e5e4cd.jpg",num:"10",s:"电箱",ref:"手册 3.1",n:"电源盒",g:"源",d:"自动售货机内部用于将交流电转换为直流电的模块单元",f:[
+   {c:"电源盒无输出（供电不稳）",r:"配线短路；电源盒本身损坏",x:"先排查配线有无破皮、短路：有破皮时用绝缘胶布可靠包扎修复；配线完好无异常时，更换新的电源盒"}],
+ en:{n:"Power Supply Box",d:"The module inside the vending machine that converts AC to DC.",f:[
+   {c:"No output (unstable supply)",r:"Wiring short circuit; power supply box itself damaged",x:"First check wiring for fraying or short circuit: tape frayed insulation reliably; if wiring is intact, replace the power supply box."}]}},
+ {id:"4g-tongxun-ban",img:"https://agent.qianwen.com/uploads/0899409888462ba4782520c2b558547f.jpg",num:"11",s:"电箱",ref:"手册 3.2",n:"4G通讯板",g:"4G",d:"自动售货机（无屏扫码机）的无线通信与联网单元",f:[
+   {c:"4G板不通电（指示灯不亮、完全无通信）",r:"电源盒无输出；板载保险熔断；板载电容击穿；供电端子松动",x:"先测电源盒输出电压，再查板载保险与供电端子；电容鼓包或保险熔断时更换4G通讯板"},
+   {c:"无法联网（后台离线）",r:"SIM卡停机/欠费/无流量；天线未接或接头松动；4G模块损坏",x:"先查SIM卡状态与流量，检查天线接头并拧紧；替换天线测试；仍无法联网则更换4G板"},
+   {c:"信号弱/频繁掉线",r:"天线损坏；当地基站信号弱；SIM卡限速",x:"将天线调整至设备顶部；替换天线测试；确认SIM卡状态"}],
+ en:{n:"4G Communication Board",d:"The wireless communication and networking unit of the vending machine (screenless scan-to-pay machine).",f:[
+   {c:"4G board no power (indicator off, no communication)",r:"No output from power box; onboard fuse blown; onboard capacitor punctured; supply terminal loose",x:"Measure the power box output voltage, then check the onboard fuse and supply terminal; replace the 4G board if the capacitor bulges or fuse is blown."},
+   {c:"Cannot connect (backend offline)",r:"SIM suspended/overdue/no data plan; antenna unplugged or connector loose; 4G module damaged",x:"Check SIM status and data plan, tighten the antenna connector, swap the antenna to test; replace the 4G board if still offline."},
+   {c:"Weak signal / frequent drops",r:"Antenna damaged; weak local base-station signal; SIM throttled",x:"Move the antenna to the top of the unit; swap antenna to test; confirm SIM status."}]}},
+ {id:"xia-kong-ban",img:"https://agent.qianwen.com/uploads/0ed606590d4ebb1df6e7aadba576b3a1.jpg",num:"12",s:"电箱",ref:"手册 3.3",n:"下控板",g:"控",d:"自动售货机内部用于控制整个设备动作的核心模块单元",f:[
+   {c:"下控板不通电（整机货道无动作，指示灯不亮）",r:"电源盒无输出；板载保险熔断；板载电容击穿；供电端子松动",x:"先测电源盒输出电压，再查板载保险与供电端子；电容鼓包或保险熔断时更换下控板"},
+   {c:"部分货道无动作或动作错乱",r:"对应驱动通道损坏；货道电机排线松动/退针；托盘线接触不良",x:"将该货道电机与正常货道交叉换位，判断是电机、线束还是驱动通道；排线重新插紧，通道损坏则更换下控板"},
+   {c:"与4G板通信中断",r:"通信排线松动；接口端子退针",x:"断电后重新插拔通信排线；仍异常则更换下控板"}],
+ en:{n:"Lower Control Board",d:"The core module that controls all actions of the machine.",f:[
+   {c:"Control board no power (all channels idle, indicator off)",r:"No output from power box; onboard fuse blown; onboard capacitor punctured; supply terminal loose",x:"Measure the power box output voltage, then check the onboard fuse and supply terminal; replace the lower board if capacitor bulges or fuse blows."},
+   {c:"Some channels idle or action disordered",r:"Corresponding driver channel damaged; motor harness loose/pushed back; tray wire poor contact",x:"Swap the motor with a working channel to tell whether it is motor, harness, or driver channel; reseat harness; replace the lower board if channel damaged."},
+   {c:"Communication interrupted with 4G board",r:"Communication harness loose; interface terminal pushed back",x:"Power off and reseat the communication harness; replace the lower board if still abnormal."}]}},
+ {id:"peixian",img:"https://agent.qianwen.com/uploads/88ed5c8c3ec5ef258908b31875e5a8a8.jpg",num:"13",s:"电箱",ref:"手册 3.4",n:"配线",g:"配",d:"自动售货机内部各控制单元及负载之间的连接线路",f:[
+   {c:"线路断路/短路",r:"磨损、鼠咬、端子退针",x:"排查线路，断路重新压接或焊接，短路修复绝缘或更换线段"},
+   {c:"插头接触不良",r:"氧化、松动、潮气侵蚀",x:"断电后重新插拔，清洁触点，必要时更换插头"}],
+ en:{n:"Wiring Harness",d:"The connecting lines between internal control units and loads.",f:[
+   {c:"Open / short circuit",r:"Worn, gnawed by rodents, terminal pushed back",x:"Trace the line; reconnect/weld opens, repair insulation for shorts, or replace the segment."},
+   {c:"Plug poor contact",r:"Oxidation, looseness, moisture corrosion",x:"Power off and reseat, clean contacts, replace plug if needed."}]}},
+ {id:"anzhuo-ban",img:"https://agent.qianwen.com/uploads/766213788b45a0a638b57de57f29e412.jpg",num:"14",s:"显示器",ref:"手册 4.1",n:"安卓板",g:"安",d:"自动售货机的人机交互与显示控制单元",f:[
+   {c:"安卓板不通电",r:"供电异常；系统固件损坏；保险损坏",x:"先测安卓板供电电压是否正常；尝试重新刷写固件；无效则更换安卓板"},
+   {c:"触摸无反应但显示正常",r:"安卓板USB触摸接口识别异常",x:"重新插拔触摸USB线，重启设备；或更换安卓板测试"},
+   {c:"频繁重启/死机",r:"供电异常；散热不良；系统软件冲突",x:"测安卓板供电电压是否正常，清理安卓板灰尘，尝试恢复出厂或重刷固件"},
+   {c:"无法联网",r:"有线网口损坏；板载WiFi/4G模块损坏；SIM卡停机/欠费/无流量；天线未接或接头松动",x:"先查网线、WiFi、SIM卡状态，核对APN设置，检查天线接头并拧紧；替换天线测试；仍无法联网则更换安卓板"}],
+ en:{n:"Android Board",d:"The human-machine interaction and display control unit of the vending machine.",f:[
+   {c:"Android board no power",r:"Abnormal supply; system firmware damaged; fuse damaged",x:"Measure the board supply voltage; try reflashing firmware; replace the board if ineffective."},
+   {c:"Touch no response but display normal",r:"Android board USB touch interface not recognized",x:"Reseat the touch USB cable and reboot; or replace the Android board to test."},
+   {c:"Frequent reboot / freeze",r:"Abnormal supply; poor ventilation; system software conflict",x:"Measure supply voltage, clean dust from the board, try factory reset or reflash firmware."},
+   {c:"Cannot connect",r:"Wired port damaged; onboard WiFi/4G module damaged; SIM suspended/overdue/no data; antenna unplugged or loose",x:"Check network, WiFi, SIM status and APN, tighten antenna connector, swap antenna to test; replace the Android board if still offline."}]}},
+ {id:"chumo-zhuanjie-ban",img:"https://agent.qianwen.com/uploads/49c5c4d29c173fd4d61c291d40cb01cb.jpg",num:"15",s:"显示器",ref:"手册 4.2",n:"触摸转接板",g:"转",d:"连接触摸屏与安卓板USB口之间的触摸信号转接与控制板",f:[
+   {c:"触摸完全无反应",r:"USB通信中断；转接板芯片损坏",x:"重新插拔两端连线；更换新转接板"},
+   {c:"触摸时灵时不灵/局部区域失灵",r:"转接板与触摸屏排线接触不良；转接板受潮或氧化；转接板芯片损坏",x:"重新插紧排线，清洁触点；环境潮湿场所需做干燥处理，或更换新转换板"}],
+ en:{n:"Touch Adapter Board",d:"The board that relays and controls touch signals between the touchscreen and the Android board USB port.",f:[
+   {c:"Touch completely unresponsive",r:"USB communication interrupted; adapter chip damaged",x:"Reseat both-end cables; replace the adapter board."},
+   {c:"Touch intermittent / partial area unresponsive",r:"Poor contact between adapter and touchscreen harness; adapter damp/oxidized; chip damaged",x:"Reseat harness and clean contacts; dry damp environments, or replace the adapter board."}]}},
+ {id:"hengliu-ban",img:"https://agent.qianwen.com/uploads/d44b71323e6d4847e63c957e505e8626.jpg",num:"16",s:"显示器",ref:"手册 4.3",n:"恒流板",g:"流",d:"为液晶屏背光LED灯条提供恒定电流驱动的背光驱动板",f:[
+   {c:"背光完全不亮",r:"恒流板无输出",x:"重新插拔安卓板与恒流板两端连线；更换恒流板"},
+   {c:"屏幕闪烁",r:"恒流板输出不稳",x:"重新插拔安卓板与恒流板两端连线；更换恒流板"}],
+ en:{n:"LED Constant-current Board",d:"The backlight driver board that supplies constant current to the LCD backlight LED strips.",f:[
+   {c:"Backlight completely off",r:"Constant-current board no output",x:"Reseat cables between Android board and constant-current board; replace the constant-current board."},
+   {c:"Screen flickering",r:"Unstable constant-current board output",x:"Reseat cables between Android board and constant-current board; replace the constant-current board."}]}},
+ {id:"chumo-ping",img:"https://agent.qianwen.com/uploads/eb1a3032edc5f689fded9f36bc854d43.jpg",num:"17",s:"显示器",ref:"手册 4.4",n:"触摸屏",g:"触",d:"覆盖在显示屏表面、用于检测用户触摸位置并转换为输入信号的交互部件",f:[
+   {c:"触摸无反应",r:"触摸屏本身损坏；触摸转换板损坏；安卓板USB触摸接口识别异常",x:"用替换法判断是屏还是转接板/安卓板问题，然后维修对应损坏部件"},
+   {c:"触摸乱跳",r:"触摸屏本身损坏；触摸转换板损坏；安卓板USB触摸接口识别异常",x:"用替换法判断是屏还是转接板/安卓板问题，然后维修对应损坏部件"},
+   {c:"触摸偏移/局部不灵敏",r:"触摸屏本身损坏；触摸转换板损坏；安卓板USB触摸接口识别异常",x:"用替换法判断是屏还是转接板/安卓板问题，然后维修对应损坏部件"},
+   {c:"屏幕碎裂、有划痕",r:"外力磕碰",x:"更换触摸屏"}],
+ en:{n:"Touchscreen",d:"The interaction part overlaid on the display that detects touch position and converts it to input signals.",f:[
+   {c:"Touch no response",r:"Touchscreen itself damaged; touch adapter damaged; Android board USB touch interface unrecognized",x:"Use the replacement method to tell whether it is the screen, adapter, or Android board, then repair the faulty part."},
+   {c:"Touch jumps around",r:"Touchscreen itself damaged; touch adapter damaged; Android board USB touch interface unrecognized",x:"Use the replacement method to tell whether it is the screen, adapter, or Android board, then repair the faulty part."},
+   {c:"Touch offset / local insensitive",r:"Touchscreen itself damaged; touch adapter damaged; Android board USB touch interface unrecognized",x:"Use the replacement method to tell whether it is the screen, adapter, or Android board, then repair the faulty part."},
+   {c:"Screen cracked / scratched",r:"External impact",x:"Replace the touchscreen."}]}},
+ {id:"yejing-ping",img:"https://agent.qianwen.com/uploads/7087c36cc58824bfbea25edb41631e41.jpg",num:"18",s:"显示器",ref:"手册 4.5",n:"液晶屏",g:"液",d:"显示图像画面的平板显示部件",f:[
+   {c:"黑屏",r:"屏供电缺失；LVDS排线松动或损坏；屏本身故障",x:"测安卓板供电电压是否正常；重新插紧屏线；替换法判断是屏还是安卓板/恒流板"},
+   {c:"花屏/条纹/显示错乱",r:"屏供电不良；屏本身故障",x:"替换法判断是屏还是安卓板/恒流板，后维修或更换对应部件"},
+   {c:"局部暗斑、漏光",r:"屏体老化",x:"更换液晶屏"}],
+ en:{n:"LCD Panel",d:"The flat display part that renders images.",f:[
+   {c:"Black screen",r:"Panel supply missing; LVDS harness loose/damaged; panel itself faulty",x:"Measure Android board supply; reseat panel cable; replacement method to tell panel vs board/constant-current."},
+   {c:"Garbled image / stripes / disordered display",r:"Poor panel supply; panel itself faulty",x:"Replacement method to tell panel vs board/constant-current, then repair or replace."},
+   {c:"Local dark spots / light leakage",r:"Panel aging",x:"Replace the LCD panel."}]}},
+ {id:"tianxian",img:"https://agent.qianwen.com/uploads/e66a58a095b7a2b38889bb1ee4719b49.jpg",num:"19",s:"显示器",ref:"手册 4.6",n:"天线",g:"天",d:"用于发射和接收无线电波、实现无线通信信号的辐射与接收部件",f:[
+   {c:"信号弱/频繁掉线",r:"天线未接或接头松动；天线本身损坏",x:"检查天线接头是否拧紧，调整天线位置至于设备顶部，替换天线测试"}],
+ en:{n:"Antenna",d:"The part that radiates and receives radio waves for wireless communication.",f:[
+   {c:"Weak signal / frequent drops",r:"Antenna unplugged or connector loose; antenna itself damaged",x:"Check and tighten the antenna connector, move antenna to the top, swap to test."}]}}
+];
+
+/* SECTION: helpers */
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined&&txt!==null)e.textContent=txt;return e;}
+function dot(s,size){const d=el("span","cdot");d.style.width=size+"px";d.style.height=size+"px";d.style.background=CL[s];d.style.boxShadow="0 0 8px "+CL[s];return d;}
+function cntOf(s){return P.filter(function(p){return p.s===s;}).length;}
+function fTotal(){return P.reduce(function(a,p){return a+p.f.length;},0);}
+function missTotal(){return P.reduce(function(a,p){return a+p.f.filter(function(f){return !f.x;}).length;},0);}
+function hexA(h,a){const n=parseInt(h.slice(1),16);return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")";}
+function splitSteps(t){return t.split(/[；。;.]/).map(function(s){return s.trim();}).filter(function(s){return s.length;});}
+function splitReason(t){return t.split(/[；;]/).map(function(s){return s.trim();}).filter(function(s){return s.length;});}
+function hitTerm(text,terms){const s=String(text).toLowerCase();for(let i=0;i<terms.length;i++){const w=terms[i];if(w&&s.indexOf(w.toLowerCase())>=0)return w;}return null;}
+function setText(node,text,term){
+  node.textContent="";
+  if(!term){node.textContent=text;return;}
+  const low=text.toLowerCase(),tl=term.toLowerCase();let i=0;
+  while(i<text.length){
+    const j=low.indexOf(tl,i);
+    if(j<0){node.appendChild(document.createTextNode(text.slice(i)));break;}
+    if(j>i)node.appendChild(document.createTextNode(text.slice(i,j)));
+    node.appendChild(el("mark",null,text.slice(j,j+term.length)));
+    i=j+term.length;
+  }
+}
+
+/* SECTION: state */
+let listScroll=0;
+let sysName="全部",focusId="",composing=false,qEl,clearBtn,curHitTerm=null,lastScrollKw=null,previewSys="",hideTimer=null,approxInfo=null;
+
+/* SECTION: build chrome */
+function buildStats(){
+  const box=document.getElementById("stats");box.textContent="";
+  [["statParts",P.length],["statSys",SYS.length],["statFault",fTotal()]].forEach(function(r){
+    const d=el("div","stat");d.appendChild(el("b",null,String(r[1])));d.appendChild(el("span",null,T(r[0])));box.appendChild(d);
+  });
+}
+function buildDist(){
+  const box=document.getElementById("dist");box.textContent="";
+  box.appendChild(el("span",null,T("distLabel")));
+  SYS.forEach(function(s,i){
+    const w=el("span");w.appendChild(dot(s,8));w.appendChild(document.createTextNode(" "+sysLabel(s)+(lang==="en"?"":" 个")+" "));
+    w.appendChild(el("em",null,String(cntOf(s))));
+    box.appendChild(w);
+    if(i<SYS.length-1)box.appendChild(el("span","sep","|"));
+  });
+}
+function buildChips(){
+  const box=document.getElementById("chips");box.textContent="";
+  ["全部"].concat(SYS).forEach(function(s){
+    const b=el("button","chip"+(s==="全部"?" on":""));b.type="button";b.dataset.s=s;
+    const car=el("span","caret","▾");b.appendChild(car);
+    const chipc=(s==="全部")?"#ff8a3d":CL[s];
+    b.style.setProperty("--chipc",chipc);
+    b.style.setProperty("--chipbg",hexA(chipc,0.16));
+    b.style.setProperty("--chipbgh",hexA(chipc,0.07));
+    if(s==="全部")b.appendChild(document.createTextNode(T("allParts")));else{b.appendChild(dot(s,9));b.appendChild(document.createTextNode(sysLabel(s)));}
+    b.appendChild(el("i",null,String(s==="全部"?P.length:cntOf(s))));
+    b.onclick=function(){setSys(s);};
+    box.appendChild(b);
+  });
+}
+function buildToc(){
+  const box=document.getElementById("toc");if(!box)return;
+  box.textContent="";
+  P.forEach(function(p){
+    const a=document.createElement("a");a.href="#/part/"+p.id;a.dataset.sys=p.s;a.dataset.id=p.id;
+    a.appendChild(dot(p.s,7));
+    a.appendChild(el("span","nm",pN(p)));
+    a.onclick=function(e){e.preventDefault();focusOn(p.id);};
+    box.appendChild(a);
+  });
+  filterToc();
+}
+function filterToc(preview){
+  const cur=preview||sysName;
+  document.querySelectorAll("#toc a").forEach(function(a){
+    a.style.display=(cur==="全部"||a.dataset.sys===cur)?"":"none";
+  });
+}
+function markTocActive(id){
+  document.querySelectorAll("#toc a").forEach(function(a){a.classList.toggle("on",a.dataset.id===id);});
+}
+function buildFooter(){
+  const f=document.getElementById("footer");f.textContent="";
+  const note=missTotal()>0?fmt(T("missNote"),{n:missTotal()}):"";
+  f.appendChild(document.createTextNode(fmt(T("footer"),{n:P.length,m:fTotal(),missNote:note})));
+}
+
+/* SECTION: part image logic */
+function buildThumb(p){
+  const thumb=el("div","thumb");
+  const ph=el("div","ph");
+  ph.appendChild(el("b",null,p.g));
+  ph.appendChild(el("span","pname",pN(p)));
+  ph.appendChild(el("span","fn",p.img?"":T("noImg")));
+  const img=document.createElement("img");
+  img.alt=pN(p)+" photo";
+  img.loading="lazy";
+  img.decoding="async";
+  if(p.img){
+    img.dataset.image=p.img;
+    img.addEventListener("load",function(){img.classList.add("ok");ph.style.display="none";});
+    img.addEventListener("error",function(){img.classList.remove("ok");ph.style.display="";});
+    img.src=img.dataset.image;
+  }
+  thumb.appendChild(img);
+  thumb.appendChild(ph);
+  return thumb;
+}
+
+/* SECTION: fault item */
+function faultItem(p,f,term,matched,idx){
+  const box=el("div","f-item");
+  if(!matched)box.classList.add("hidden");
+  const fi=p.f.indexOf(f);
+  const ef=(p.en&&p.en.f&&p.en.f[fi])||{};
+  const ec=lang==="en"?(ef.c||f.c):f.c;
+  const er=lang==="en"?(ef.r||f.r):f.r;
+  const ex=lang==="en"?(ef.x||f.x):f.x;
+  const c=el("div","fc");
+  if(idx){c.appendChild(el("span","fx-no",(lang==="en"?"Fault ":"故障 ")+idx));}
+  const cname=el("span","fc-name");setText(cname,ec,term);c.appendChild(cname);
+  box.appendChild(c);
+
+  box.appendChild(el("div","f-lab",T("cause")));
+  const r=el("div","f-r");
+  const reasons=splitReason(er);
+  if(reasons.length){reasons.forEach(function(x){r.appendChild(el("span","rc",x));});}
+  else{r.appendChild(el("span","miss",T("missCause")));}
+  box.appendChild(r);
+
+  box.appendChild(el("div","f-lab",T("solution")));
+  const x=el("div","f-x");
+  const vs=f.vs||[];
+  if(!ex){
+    x.appendChild(el("p","miss",T("missSolution")));
+  }else{
+    const steps=splitSteps(ex);
+    if(steps.length>1){
+      const ol=document.createElement("ol");
+      steps.forEach(function(st,i){
+        const li=document.createElement("li");
+        const stTxt=el("span","st-txt");setText(stTxt,st,term);
+        li.appendChild(stTxt);
+        if(vs[i]){li.appendChild(makeVideoBtn(vs[i]));}
+        ol.appendChild(li);
+      });
+      x.appendChild(ol);
+    }else{
+      const p=el("p");setText(p,steps[0]||ex,term);
+      if(vs[0]){p.appendChild(makeVideoBtn(vs[0]));}
+      x.appendChild(p);
+    }
+  }
+  box.appendChild(x);
+  return box;
+}
+
+/* 步骤内视频按钮：点击弹出居中视频弹窗 */
+let vModal=null,vModalVid=null;
+function makeVideoBtn(src){
+  const btn=el("button","v-btn sm",T("videoBtn"));
+  btn.type="button";
+  btn.addEventListener("click",function(){openVideoModal(src);});
+  return btn;
+}
+function buildVideoModal(){
+  vModal=el("div","v-modal");vModal.hidden=true;
+  const mask=el("div","v-mask");
+  const dlg=el("div","v-dialog");
+  const close=el("button","v-close","×");close.type="button";
+  vModalVid=document.createElement("video");vModalVid.controls=true;vModalVid.preload="metadata";
+  vModalVid.addEventListener("error",closeVideoModal);
+  dlg.appendChild(close);dlg.appendChild(vModalVid);
+  vModal.appendChild(mask);vModal.appendChild(dlg);
+  document.body.appendChild(vModal);
+  mask.addEventListener("click",closeVideoModal);
+  close.addEventListener("click",closeVideoModal);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeVideoModal();});
+}
+function openVideoModal(src){
+  if(!vModal)buildVideoModal();
+  vModalVid.src=src;
+  vModal.hidden=false;
+  document.body.style.overflow="hidden";
+  vModalVid.play().catch(function(){});
+}
+function closeVideoModal(){
+  if(!vModal)return;
+  vModal.hidden=true;
+  vModalVid.pause();
+  vModalVid.removeAttribute("src");
+  vModalVid.load();
+  document.body.style.overflow="";
+}
+
+/* SECTION: render */
+function render(kw){
+  if(kw===undefined)kw=qEl.value;
+  const raw=String(kw).trim();
+  let terms=[];
+  if(raw)raw.split(/\s+/).forEach(function(w){terms=terms.concat(SY[w]?[w].concat(SY[w]):[w]);});
+  terms=terms.filter(function(t){return t&&t.length;});
+
+  const app=document.getElementById("app"),cnt=document.getElementById("count"),emp=document.getElementById("empty");
+  app.textContent="";
+  let total=0;const groups={};curHitTerm=null;
+
+  let approxUsed=false,approxTarget=null;
+  if(raw&&terms.length){
+    const exact=P.some(function(p){
+      return hitTerm(p.n+" "+p.d+" "+p.s+" "+p.ref,terms)||p.f.some(function(f){return hitTerm(f.c+" "+f.r+" "+f.x,terms);});
+    });
+    if(!exact){approxTarget=approxPart(raw);if(approxTarget&&approxTarget.exactList){approxUsed=true;approxInfo=null;
+      approxTarget.exactList.forEach(function(p){
+        total++;
+        (groups[p.s]=groups[p.s]||[]).push({p:p,hw:null,fHits:p.f.map(function(){return "";}),searching:false});
+      });
+    }else if(approxTarget){approxUsed=true;approxInfo=approxTarget;}}
+  }
+  if(approxUsed&&approxTarget&&!approxTarget.exactList){
+    const tgtP=approxTarget.p,tgtSys=approxTarget.sys;
+    if(!tgtP&&tgtSys){
+      P.forEach(function(p){
+        if(focusId){if(p.id!==focusId)return;}else if(sysName!=="全部"&&p.s!==sysName)return;
+        if(p.s===tgtSys){
+          total++;
+          (groups[p.s]=groups[p.s]||[]).push({p:p,hw:null,fHits:p.f.map(function(){return "";}),searching:false});
+        }
+      });
+    }else if(tgtP){
+      P.forEach(function(p){
+        if(focusId){if(p.id!==focusId)return;}else if(sysName!=="全部"&&p.s!==sysName)return;
+        if(p.id===tgtP.id||matchPartApprox(raw,p)){
+          total++;
+          (groups[p.s]=groups[p.s]||[]).push({p:p,hw:null,fHits:p.f.map(function(){return "";}),searching:false});
+        }
+      });
+    }
+  }else if(approxUsed&&approxInfo&&approxTarget){
+    approxInfo=null;
+    P.forEach(function(p){
+      if(focusId){if(p.id!==focusId)return;}else if(sysName!=="全部"&&p.s!==sysName)return;
+      if(tgtP&&p.id===tgtP.id){
+        total++;
+        (groups[p.s]=groups[p.s]||[]).push({p:p,hw:null,fHits:p.f.map(function(){return "";}),searching:false});
+      }
+    });
+  }else{
+    approxInfo=null;
+    P.forEach(function(p){
+      if(focusId){if(p.id!==focusId)return;}else if(sysName!=="全部"&&p.s!==sysName)return;
+      const partHit=hitTerm(p.n+" "+p.d+" "+p.s+" "+p.ref,terms);
+      const fHits=p.f.map(function(f){return hitTerm(f.c+" "+f.r+" "+f.x,terms);});
+      const anyFaultHit=fHits.some(function(h){return !!h;});
+      if(!terms.length||partHit||anyFaultHit){
+        total++;
+        const hw=partHit||fHits.filter(function(h){return h;})[0]||null;
+        (groups[p.s]=groups[p.s]||[]).push({p:p,hw:hw,fHits:fHits,searching:terms.length>0});
+        if(hw&&!curHitTerm)curHitTerm=hw;
+      }
+    });
+  }
+
+  cnt.textContent="";
+  if(focusId){
+    const fp=P.filter(function(p){return p.id===focusId;})[0];
+    if(fp){
+      cnt.appendChild(document.createTextNode(fmt(T("onlyPart"),{n:pN(fp)})+" · "+fmt(T("onlyPartCount"),{n:fp.f.length})));
+      const back=el("button","ghost",fmt(T("backAll"),{sys:sysLabel(fp.s)}));back.type="button";
+      back.style.marginLeft="10px";
+      back.onclick=function(){focusOn("");};
+      cnt.appendChild(back);
+    }
+  }else if(raw){
+    cnt.textContent=fmt(T("searchFound"),{kw:raw,n:total});
+    if(approxUsed&&approxInfo){
+      const ap=el("span","approx");
+      ap.textContent=fmt(T("approx"),{kw:raw,target:approxInfo.sys?sysLabel(approxInfo.sys):pN(approxInfo.p),by:byLabel(approxInfo.by)});
+      cnt.appendChild(ap);
+    }
+  }
+  const conds=[];
+  if(raw)conds.push((lang==="en"?"Keyword: ":"关键词：")+"「"+raw+"」");
+  if(sysName!=="全部")conds.push((lang==="en"?"System: ":"分区：")+"「"+sysLabel(sysName)+"」");
+  if(focusId)conds.push(lang==="en"?"Single part":"只看单个部件");
+  document.getElementById("emptyKw").textContent=conds.length?conds.join(" · "):(lang==="en"?"(none)":"（无）");
+  const act=document.getElementById("emptyAct");
+  if(act){
+    act.textContent="";
+    if(raw){
+      const b1=el("button","ghost",T("emptyActionClear"));b1.type="button";
+      b1.style.margin="4px 6px 0";
+      b1.onclick=function(){qEl.value="";syncClear();lastScrollKw="";render("");qEl.focus();};
+      act.appendChild(b1);
+    }
+    if(sysName!=="全部"||focusId){
+      const b2=el("button","ghost",T("emptyActionAll"));b2.type="button";
+      b2.style.margin="4px 6px 0";
+      b2.onclick=function(){focusId="";markTocActive("");setSys("全部");};
+      act.appendChild(b2);
+    }
+  }
+  emp.hidden=total>0;
+
+  SYS.forEach(function(s){
+    const list=groups[s];if(!list)return;
+    const g=el("section","group");g.id="sec-"+encodeURIComponent(s);
+    const head=el("div","group-head");
+    const h3=el("h3");h3.appendChild(dot(s,12));h3.appendChild(document.createTextNode(sysLabel(s)+" "+T("sysSuffix")));
+    head.appendChild(h3);
+    const fc=list.reduce(function(a,o){return a+o.p.f.length;},0);
+    head.appendChild(el("span","cnt",fmt(T("groupCount"),{n:list.length,f:fc})));
+    g.appendChild(head);
+    const grid=el("div","grid");if(focusId)grid.classList.add("single");
+    list.forEach(function(o){grid.appendChild(buildCard(o));});
+    g.appendChild(grid);
+    app.appendChild(g);
+  });
+
+  if(raw!==lastScrollKw){
+    lastScrollKw=raw;
+    if(raw)setTimeout(function(){
+      const emp=document.getElementById("empty");
+      const target=(emp&&emp.hidden)?document.getElementById("count"):emp;
+      if(!target)return;
+      const r=target.getBoundingClientRect();
+      if(r.top<70||r.top>window.innerHeight*0.7)target.scrollIntoView({behavior:"smooth",block:"start"});
+    },170);
+  }
+}
+
+function buildCard(o){
+  const p=o.p;
+  const card=el("a","card");card.id=p.id;card.dataset.id=p.id;
+  card.href="#/part/"+p.id;
+  card.setAttribute("aria-label",(lang==="en"?"View definition and troubleshooting for ":"查看 ")+pN(p));
+  card.style.setProperty("--sysc",CL[p.s]);
+
+  card.appendChild(el("span","badge-num",p.num));
+  const top=el("div","card-top");
+  top.appendChild(buildThumb(p));
+  top.appendChild(el("h4",null,pN(p)));
+  card.appendChild(top);
+  return card;
+}
+
+/* SECTION: interactions */
+function goto(id){
+  const card=document.getElementById(id);if(!card)return;
+  card.scrollIntoView({behavior:"smooth",block:"center"});
+  card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");
+}
+function focusOn(id){
+  focusId=id||"";
+  if(focusId){
+    if(qEl&&qEl.value){qEl.value="";syncClear();}
+    const fp=P.filter(function(x){return x.id===focusId;})[0];
+    sysName=fp?fp.s:"全部";
+    previewSys=sysName;
+    document.querySelectorAll("#chips .chip").forEach(function(c){c.classList.toggle("on",c.dataset.s===sysName);});
+    filterToc();
+  }
+  markTocActive(focusId);
+  render(qEl.value);
+  if(focusId){
+    const card=document.getElementById(focusId);
+    if(card){card.scrollIntoView({behavior:"smooth",block:"center"});card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");}
+  }
+}
+function setSys(s){
+  sysName=s;
+  focusId="";
+  if(qEl&&qEl.value){qEl.value="";syncClear();}
+  document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c.dataset.s===s);});
+  filterToc();render("");
+}
+function syncClear(){clearBtn.style.display=qEl.value?"flex":"none";}
+/* SECTION: detail page */
+function partFromHash(){
+  const m=(location.hash||"").match(/^#\/part\/([^/?#]+)/);
+  return m?decodeURIComponent(m[1]):null;
+}
+function renderPart(p){
+  const hero=document.getElementById("pHero"),body=document.getElementById("pBody"),nav=document.getElementById("pNav");
+  hero.textContent="";body.textContent="";nav.textContent="";
+
+  hero.appendChild(buildThumb(p));
+  const side=el("div","p-side");
+  side.appendChild(el("h1","p-name",pN(p)));
+  side.appendChild(el("p","p-def",T("defLabel")+pD(p)));
+  hero.appendChild(side);
+
+  body.appendChild(el("div","d-sec",T("trouble")));
+  const list=el("div","flist");
+  p.f.forEach(function(f,fi){list.appendChild(faultItem(p,f,curHitTerm,true,fi+1));});
+  body.appendChild(list);
+
+  const i=P.indexOf(p),prev=P[(i-1+P.length)%P.length],next=P[(i+1)%P.length];
+  const a1=document.createElement("a");a1.href="#/part/"+prev.id;a1.textContent=T("prev")+pN(prev);
+  const a2=document.createElement("a");a2.href="#/part/"+next.id;a2.textContent=T("next")+pN(next);
+  nav.appendChild(a1);nav.appendChild(a2);
+  markTocActive(p.id);
+  document.title=pN(p)+(lang==="en"?" · Bancheng Vending Machine Repair Manual":" · 板凳社区自动售货机维修手册");
+}
+function showList(){
+  document.getElementById("detailView").classList.add("hide");
+  document.getElementById("listView").classList.remove("hide");
+  document.getElementById("footer").classList.remove("hide");
+  document.title=lang==="en"?"Bancheng Community Vending Machine Repair Manual":"板凳社区自动售货机维修手册";
+  markTocActive("");
+  window.scrollTo(0,listScroll);
+}
+function showPart(id){
+  const p=P.filter(function(x){return x.id===id;})[0];
+  if(!p){location.replace("#");return;}
+  if(document.getElementById("detailView").classList.contains("hide"))listScroll=window.scrollY;
+  renderPart(p);
+  document.getElementById("listView").classList.add("hide");
+  document.getElementById("footer").classList.add("hide");
+  document.getElementById("detailView").classList.remove("hide");
+  window.scrollTo(0,0);
+}
+function route(){const id=partFromHash();if(id)showPart(id);else showList();}
+
+/* SECTION: language */
+function applyStaticI18n(){
+  document.querySelectorAll("[data-i18n]").forEach(function(n){n.textContent=T(n.dataset.i18n);});
+  const q=document.getElementById("q");if(q)q.placeholder=T("placeholder");
+  const cl=document.getElementById("clearBtn");if(cl)cl.title=T("clear");
+  const tb=document.getElementById("totop");if(tb)tb.title=T("toTop");
+  document.getElementById("langZh").classList.toggle("on",lang==="zh");
+  document.getElementById("langEn").classList.toggle("on",lang==="en");
+}
+function setLang(l){
+  lang=l;localStorage.setItem("vm_lang",lang);
+  applyStaticI18n();
+  buildStats();buildDist();buildChips();buildToc();buildFooter();
+  if(!document.getElementById("detailView").classList.contains("hide")){
+    const id=partFromHash();if(id){const p=P.find(function(x){return x.id===id;});if(p)renderPart(p);}
+  }
+  render(qEl?qEl.value:"");
+}
+
+/* SECTION: init */
+function init(){
+  qEl=document.getElementById("q");clearBtn=document.getElementById("clearBtn");
+  applyStaticI18n();
+  buildStats();buildDist();buildChips();buildToc();buildFooter();
+
+  const logoImg=document.getElementById("logoImg"),logoMark=document.getElementById("logoMark");
+  if(logoImg&&logoImg.dataset.image){
+    logoImg.addEventListener("load",function(){logoImg.classList.add("ok");if(logoMark)logoMark.style.display="none";});
+    logoImg.addEventListener("error",function(){logoImg.classList.remove("ok");if(logoMark)logoMark.style.display="";});
+    logoImg.src=logoImg.dataset.image;
+  }
+
+  const langBtn=document.getElementById("langBtn");
+  if(langBtn)langBtn.onclick=function(){setLang(lang==="en"?"zh":"en");};
+
+  const up=new URLSearchParams(location.search).get("q");
+  if(up)qEl.value=up;
+  syncClear();render(up||"");
+
+  qEl.addEventListener("compositionstart",function(){composing=true;});
+  qEl.addEventListener("compositionend",function(){composing=false;});
+  let typeTimer=null;
+  qEl.addEventListener("input",function(){
+    syncClear();
+    if(composing)return;
+    if(typeTimer)clearTimeout(typeTimer);
+    typeTimer=setTimeout(function(){typeTimer=null;render(qEl.value);},180);
+  });
+  qEl.addEventListener("keydown",function(e){if(e.key==="Enter"&&!composing){e.preventDefault();focusId="";render(qEl.value);}});
+  document.getElementById("searchBtn").onclick=function(){focusId="";render(qEl.value);};
+  clearBtn.onclick=function(){qEl.value="";syncClear();focusId="";render("");qEl.focus();};
+  window.addEventListener("hashchange",route);
+  route();
+
+  const dirBox=document.querySelector(".dir");
+  const chipsBox=document.getElementById("chips"),tocBox=document.getElementById("toc");
+  const canHover=window.matchMedia("(hover: hover)").matches;
+  function setDir(open){dirBox.classList.toggle("open",!!open);}
+  function cancelHide(){if(hideTimer){clearTimeout(hideTimer);hideTimer=null;}}
+  function clearPreview(){
+    if(!previewSys)return;
+    previewSys="";
+    filterToc();
+  }
+  function closeDir(){cancelHide();clearPreview();setDir(false);}
+  function scheduleHide(){cancelHide();hideTimer=setTimeout(closeDir,350);}
+  if(canHover){
+    chipsBox.addEventListener("mouseover",function(e){
+      const c=e.target.closest(".chip");if(!c)return;
+      cancelHide();
+      if(c.dataset.s!==previewSys){previewSys=c.dataset.s;filterToc(previewSys);}
+      setDir(true);
+    });
+    chipsBox.addEventListener("mouseleave",scheduleHide);
+    tocBox.addEventListener("mouseenter",cancelHide);
+    tocBox.addEventListener("mouseleave",closeDir);
+    dirBox.addEventListener("mouseleave",closeDir);
+  }
+  dirBox.addEventListener("focusin",function(){setDir(true);});
+  if(!canHover){
+    document.getElementById("chips").addEventListener("click",function(){setDir(true);});
+    tocBox.addEventListener("click",function(e){if(e.target.closest("#toc a"))closeDir();});
+  }
+
+  document.addEventListener("keydown",function(e){
+    const tag=(document.activeElement&&document.activeElement.tagName)||"";
+    if(e.key==="Escape"&&dirBox.classList.contains("open")){closeDir();return;}
+    if(e.key==="Escape"&&!document.getElementById("detailView").classList.contains("hide")){location.hash="";return;}
+    if(e.key==="/"&&!/INPUT|TEXTAREA/i.test(tag)){e.preventDefault();qEl.focus();}
+    if(e.key==="Escape"&&document.activeElement===qEl){qEl.value="";syncClear();render("");}
+
+  });
+
+  const top=document.getElementById("totop");
+  window.addEventListener("scroll",function(){
+    top.classList.toggle("show",window.scrollY>420);
+  },{passive:true});
+  top.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
